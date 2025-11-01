@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elaboraciones - Sumaj Queso</title>
+    <style>
+        :root {
+            --primary: #00f0ff;
+            --secondary: #ff00e6;
+            --dark: #121212;
+            --light: #f8f9fa;
+            --purple: #ff00e6; 
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: #121212; 
+            color: var(--light);
+            overflow-x: hidden;
+            padding-top: 90px;
+            position: relative;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header-title {
+            text-align: center;
+            font-size: 3.5rem;
+            margin: 2rem 0;
+            line-height: 1.2;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+            font-size: 2.5rem;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 2px;
+            background: var(--purple); 
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -1px;
+            box-shadow: 0 0 10px rgba(255, 0, 230, 0.5);
+        }
+
+        .timeline-item {
+            padding: 1rem 2rem;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+            margin-bottom: 2rem;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s ease;
+        }
+
+        .timeline-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .timeline-item:nth-child(odd) {
+            left: 0;
+        }
+
+        .timeline-item:nth-child(even) {
+            left: 50%;
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: var(--dark);
+            border: 3px solid var(--primary);
+            border-radius: 50%;
+            top: 1.5rem;
+            z-index: 1;
+            box-shadow: 0 0 10px rgba( 11, 151, 185); 
+        }
+
+        .timeline-item:nth-child(odd)::after {
+            right: -12px;
+        }
+
+        .timeline-item:nth-child(even)::after {
+            left: -12px;
+        }
+
+        .timeline-content {
+            padding: 2rem 2.5rem;      
+            font-size: 1.1rem;         
+            min-height: 200px;         
+            background: rgba(255, 255, 255, 0.07); 
+            border-radius: 14px;
+            position: relative;
+            box-shadow: 0 18px 48px rgb(11, 151, 185);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .timeline-content:hover {
+            transform: scale(1.03);
+            box-shadow: 0 20px 60px rgb(12, 212, 226); 
+        }
+
+        .timeline-content h3 {
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .timeline-content p {
+            line-height: 1.6;
+            text-align: center;
+        }
+
+        .timeline-content img {
+            display: block;
+            margin: 0 auto;
+            max-width: 250px;  
+            max-height: 250px;  
+            width: auto;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+            object-fit: contain;
+            transition: transform 0.3s ease
+        }
+        @media (max-width: 992px) {
+            .timeline {
+                padding-left: 0;
+                padding-right: 0;
+            }
+        .timeline::after {
+            left: 18px;        
+            margin-left: 0;
+            display: block;
+            }
+        .timeline-item {
+            width: 100%;
+            padding-left: 50px; 
+            padding-right: 15px;
+            left: 0 !important;
+            box-sizing: border-box;
+            }
+        .timeline-item::after {
+            left: 0;            
+            right: auto;
+            }
+        .timeline-content {
+            padding: 1.2rem 1rem;
+            min-height: 120px;
+            font-size: 1rem;
+            }
+        }
+        /* Partículas animadas */
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: rgba(255, 0, 230, 0.5);
+            border-radius: 50%;
+            animation: float 10s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) translateX(0);
+                opacity: 1;
+            }
+            50% {
+                transform: translateY(-200px) translateX(100px);
+                opacity: 0.5;
+            }
+            100% {
+                transform: translateY(-400px) translateX(-100px);
+                opacity: 0;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+
+            .timeline-item:nth-child(even) {
+                left: 0;
+            }
+
+            .timeline-item::after {
+                left: 20px;
+            }
+
+            .timeline-item:nth-child(odd)::after {
+                right: auto;
+                left: 20px;
+            }
+        }
+        /* Navbar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 0;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(18, 18, 18, 0.8);
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+        
+        .navbar.scrolled {
+            padding: 1rem 0;
+            box-shadow: 0 5px 20px rgba(0, 240, 255, 0.1);
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-img {
+            height: 50px;
+            width: auto;
+        }
+        
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+        
+        .logo-text span {
+            display: inline-block;
+            margin-right: 8px;
+            transform: translateY(-2px);
+            color: #fff; 
+            -webkit-text-fill-color: initial;
+            background: none;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-links a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+            transition: 0.3s;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            transition: 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+        
+        .nav-cart {
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .cart-icon {
+            font-size: 1.5rem;
+            color: var(--light);
+            transition: 0.3s;
+        }
+        
+        .cart-icon:hover {
+            color: var(--primary);
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--secondary);
+            color: var(--dark);
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        .search-bar {
+            position: relative;
+        }
+        
+        .search-input {
+            padding: 0.5rem 1rem;
+            padding-right: 2.5rem;
+            border-radius: 50px;
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--light);
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            width: 180px;
+        }
+        
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            width: 220px;
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.2);
+        }
+        
+        .search-btn {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--light);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        
+        .search-btn:hover {
+            color: var(--primary);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--light);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 90px;
+                left: 0;
+                width: 100%;
+                background: rgba(18, 18, 18, 0.95);
+                flex-direction: column;
+                align-items: center;
+                padding: 0;
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.5s ease, padding 0.5s ease;
+                z-index: 1000;
+                display: flex;
+            }
+            .nav-links.active {
+                max-height: 500px;
+                padding: 1rem 0;
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            }
+            .nav-links a {
+                display: block;
+                width: 100%;
+                text-align: center;
+                padding: 1rem 0;
+                font-size: 1.2rem;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            }
+            .nav-links a:last-child {
+                border-bottom: none;
+            }
+            .mobile-menu-btn {
+                display: block;
+                font-size: 1.8rem;
+                transition: all 0.3s ease;
+            }
+            .mobile-menu-btn.active {
+                transform: rotate(90deg);
+                color: var(--primary);
+            }
+        }
+
+        .mobile-menu-btn:hover {
+            color: var(--primary);
+        }
+        /* para celular */
+        .timeline-content img {
+            display: block;
+            margin: 0 auto;
+            max-width: 250px;   
+            max-height: 250px;
+            width: auto;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+            object-fit: contain;
+            transition: transform 0.3s ease;
+        }
+
+        @media (max-width: 700px) {
+            .timeline-content img {
+                max-width: 90vw;
+                max-height: 100px;
+            }
+        }
+
+        /* Footer */
+        .footer {
+            padding: 3rem 0;
+            background-color: rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+        
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1.5rem;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .social-link  img{
+            width: 2.3em;
+            height: 2.3em;
+            vertical-align: middle;
+            transition: transform 0.3s, filter 0.3s;
+            filter: grayscale(0.2) brightness(0.95);
+        }
+        
+        .social-link:hover img {
+            transform: translateY(-5px) scale(1.1);
+            filter: grayscale(0) brightness(1.2);
+        }
+        
+        .copy {
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo-container">
+                <img src="logo.png" alt="The King Cheese Logo" class="logo-img">
+                <a href="#" class="logo-text"><span>👑🧀</span> Sumaj Queso</a>
+            </div>
+            <div class="nav-right">
+                <button class="mobile-menu-btn">☰</button>
+            </div>
+            <div class="nav-links">
+                <a href="index.html">Inicio</a>
+                <a href="historia.html">Historia</a>
+                <a href="elaboraciones.html">Elaboración</a>
+                <a href="colaboradores.html">Colaboradores</a>
+            </div>
+        </div>
+    </nav>
+    <!-- Fondo de partículas -->
+    <div class="particles"></div>
+
+    <!-- Título principal -->
+    <header>
+        <h1 class="header-title">Nuestra Elaboración</h1>
+    </header>
+
+    <!-- Elaboración -->
+    <section id="process" class="process">
+        <div class="container">
+            <h2 class="section-title">El Proceso de Creación</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Pasteurizacion de leche</h3>
+                        <p>Eliminacion de microorganismos dañiños no deseados</p>
+                        <img src="imagen1.jpg" alt="Selección Molecular" >
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Control de temperatura</h3>
+                        <p>Asegura el ambiente para agregar el cuajo y agregar cultivos</p>
+                        <img src="imagen2.jpg" alt="Selección Molecular" >
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Prensadora</h3>
+                        <p>Se usa para ajustar la cuajada y eliminar el suero restante</p>
+                        <img src="imagen3.jpg" alt="Selección Molecular" >
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Enfriado de la cuajada</h3>
+                        <p>Se estabiliza el cuajo</p>
+                        <img src="imagen4.jpg" alt="Selección Molecular" >
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Cortes en liras</h3>
+                        <p>Fragmenta la cuajada para drenar el suero</p>
+                        <img src="imagen5.jpg" alt="Selección Molecular" >
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Alistado para el desuerado</h3>
+                        <p>Facilita la eliminacion de suero</p>
+                        <img src="imagen6.jpg" alt="Selección Molecular" >
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Quitado de residuos del suero</h3>
+                        <p>Quita el suero sobrante</p>
+                        <img src="imagen7.jpg" alt="Selección Molecular" >
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Filtrado del suero en yute</h3>
+                        <p>Se usa un paño para el drenaje final</p>
+                        <img src="imagen8.jpg" alt="Selección Molecular" >
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Prensado de queso</h3>
+                        <p>Compacta el queso y da forma definitiva</p>
+                        <img src="imagen9.jpg" alt="Selección Molecular" >
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-logo">Nos encuentras en</div>
+            <div class="social-links">
+                <a href="#" class="social-link"><img src="wasap1.png" alt="WhatsApp"></a>
+                <a href="https://www.tiktok.com/@alisonbarrientos08? t=ZM-8wgTH0sz9JF& r=1" class="social-link"><img src="tistos1.png" alt="Tik Tok"></a>
+                <a href="https://www.facebook.com/share/163sC3P7qi/" class="social-link"><img src="face.png" alt="Facebook"></a>
+                <a href="https://www.instagram.com/sistema_de_queso_prensado?utm_source=qr&igsh=MXU3cGN6eHNldmRobA==" class="social-link"><img src="pensta.png" alt="Instagram"></a>
+            </div>
+            <p class="copy">🔗 Unimos gastronomía, mecánica e informática para transformar conocimientos en un producto real con identidad y sabor.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Generar partículas dinámicas
+        const particlesContainer = document.querySelector('.particles');
+        for (let i = 0; i < 50; i++) {
+            const particle = document.createElement('div');
+            particle.classList.add('particle');
+            particle.style.top = `${Math.random() * 100}%`;
+            particle.style.left = `${Math.random() * 100}%`;
+            particle.style.animationDelay = `${Math.random() * 5}s`;
+            particle.style.animationDuration = `${5 + Math.random() * 5}s`;
+            particlesContainer.appendChild(particle);
+        }
+
+        // Animación de entrada para los elementos de la línea de tiempo
+        const timelineItems = document.querySelectorAll('.timeline-item');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        timelineItems.forEach(item => observer.observe(item));
+        // Efecto de Navbar al hacer scroll
+        function handleScroll() {
+        const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+        } else {
+            navbar.classList.remove('scrolled');
+        }
+    }
+
+        // Menú móvil 
+        function setupMobileMenu() {
+            const menuBtn = document.querySelector('.mobile-menu-btn');
+            const navLinks = document.querySelector('.nav-links');
+            if (!menuBtn || !navLinks) return;
+
+            // Estado inicial
+            function initializeMobileMenuState() {
+                if (window.innerWidth <= 768) {
+                    navLinks.classList.remove('active');
+                    navLinks.style.maxHeight = '0';
+                    menuBtn.style.display = 'block';
+                } else {
+                    navLinks.style.maxHeight = '';
+                    navLinks.style.padding = '';
+                    menuBtn.style.display = 'none';
+                }
+            }
+            initializeMobileMenuState();
+            menuBtn.addEventListener('click', () => {
+                const isActive = navLinks.classList.toggle('active');
+                menuBtn.classList.toggle('active');
+                if (isActive) {
+                    navLinks.style.maxHeight = navLinks.scrollHeight + 'px';
+                    menuBtn.innerHTML = '✕';
+                } else {
+                    navLinks.style.maxHeight = '0';
+                    menuBtn.innerHTML = '☰';
+                }
+            });
+            navLinks.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    if (window.innerWidth <= 768) {
+                        navLinks.classList.remove('active');
+                        menuBtn.classList.remove('active');
+                        navLinks.style.maxHeight = '0';
+                        menuBtn.innerHTML = '☰';
+                    }
+                });
+            });
+            window.addEventListener('resize', initializeMobileMenuState);
+        }
+        document.addEventListener('DOMContentLoaded', setupMobileMenu);
+    </script>
+</body>
+</html>

@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historia - sumaj Queso</title>
+    <style>
+        :root {
+            --primary: #00f0ff;
+            --secondary: #ff00e6;
+            --dark: #121212;
+            --light: #f8f9fa;
+            --accent: #ffcc00;
+            --accent2: #00ff9d;
+            --accent3: #ff6b00;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: #121212; 
+            color: var(--light);
+            overflow-x: hidden;
+            padding-top: 90px;
+            position: relative;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header-title {
+            text-align: center;
+            font-size: 3.5rem;
+            margin: 2rem 0;
+            line-height: 1.2;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 2.2rem;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .history-content {
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+            margin-top: 4rem;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .history-image {
+            flex: 1;
+            position: relative;
+        }
+
+        .history-image img {
+            width: 100%;
+            max-width: 400px;
+            margin: 0 auto;
+            display: block;
+            border-radius: 15px;
+            box-shadow: 0 20px 50px rgba(0, 240, 255, 0.3);
+            transition: transform 0.5s ease, box-shadow 0.5s ease;
+        }
+
+        .history-image img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 30px 70px rgb(0, 238, 255); 
+        }
+
+        .history-text {
+            flex: 1;
+        }
+
+        .history-text p {
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+        
+        .mini-title {
+            text-align: center;
+            margin-bottom: 8px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .history-mini-box {
+            margin:0.8rem auto 2rem auto;
+            background: rgba(0, 240, 255, 0.10);
+            border: 1.5px solid var(--primary);
+            border-radius: 16px;
+            padding: 1.2rem 1.5rem;
+            max-width: 350px;
+            text-align: center;
+            box-shadow: 0 4px 24px rgba(0,240,255,0.10);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .history-separator {
+            width: 4px;
+            height: 240px;
+            background: linear-gradient(to bottom, var(--primary), var(--secondary));
+            border-radius: 2px;
+            margin: 0 1.2rem;
+        }
+        
+        @media (max-width: 992px) {
+            .history-separator {
+                width: 240px;
+                height: 4px;
+                margin: 1.2rem 0;
+                background: linear-gradient(to right, var(--primary), var(--secondary));
+            }
+        }
+
+        /* Partículas animadas */
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: rgba(255, 0, 230, 0.5);
+            border-radius: 50%;
+            animation: float 10s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) translateX(0);
+                opacity: 1;
+            }
+            50% {
+                transform: translateY(-200px) translateX(100px);
+                opacity: 0.5;
+            }
+            100% {
+                transform: translateY(-400px) translateX(-100px);
+                opacity: 0;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .history-content {
+                flex-direction: column;
+            }
+        }
+        /* Navbar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 0;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(18, 18, 18, 0.8);
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+        
+        .navbar.scrolled {
+            padding: 1rem 0;
+            box-shadow: 0 5px 20px rgba(0, 240, 255, 0.1);
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-img {
+            height: 50px;
+            width: auto;
+        }
+        
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+        
+        .logo-text span {
+            display: inline-block;
+            margin-right: 8px;
+            transform: translateY(-2px);
+            color: #fff; 
+            -webkit-text-fill-color: initial;
+            background: none;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-links a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+            transition: 0.3s;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            transition: 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+        
+        .nav-cart {
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .cart-icon {
+            font-size: 1.5rem;
+            color: var(--light);
+            transition: 0.3s;
+        }
+        
+        .cart-icon:hover {
+            color: var(--primary);
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--secondary);
+            color: var(--dark);
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        .search-bar {
+            position: relative;
+        }
+        
+        .search-input {
+            padding: 0.5rem 1rem;
+            padding-right: 2.5rem;
+            border-radius: 50px;
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--light);
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            width: 180px;
+        }
+        
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            width: 220px;
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.2);
+        }
+        
+        .search-btn {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--light);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        
+        .search-btn:hover {
+            color: var(--primary);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--light);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .li {
+            text-align: center;
+            color: #f8f9fa;
+        }
+
+        .title-galery{
+            margin-bottom: 8px;
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /*Acabdo 3D */
+        .section-title {
+            font-size: 3.5rem;
+            margin-bottom: 5rem;
+        }
+
+        .gallery-block {
+            gap: 4rem;
+            margin-bottom: 5rem;
+        }
+
+        .gallery-row {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+            padding: 2.5rem 4rem;
+            border-radius: 22px;
+            margin-bottom: 1.5rem;
+        }
+
+        .title-galery {
+            min-width: 90px;
+            margin: 0 1.5rem 0 0;
+            font-size: 2.1rem;
+            font-weight: bold;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-align: center;
+        }
+
+        .gallery-row img {
+            width: 220px;
+            height: 220px;
+            border-radius: 18px;
+            font-size: 1.3rem;
+            object-fit: cover;
+            border: 2.5px solid var(--primary);
+            background: #181818;
+            box-shadow: 0 12px 36px rgba(0,240,255,0.18);
+            transition: transform 0.3s, box-shadow 0.3s;
+            margin: 0 0.5rem; 
+            justify-content: center;
+            align-items: center;
+        }
+        .gallery-row img:hover {
+            transform: scale(1.09);
+            box-shadow: 0 16px 48px var(--secondary);
+        }
+        
+        .gallery-row.right {
+            margin-left: 8vw;
+            margin-right: 0;
+        }
+        .gallery-row.left {
+            margin-right: 8vw;
+            margin-left: 0;
+        }
+        @media (max-width: 700px) {
+            .gallery-row {
+                flex-direction: column;
+                gap: 1.5rem;
+                padding: 1.5rem;
+            }
+            .gallery-row img {
+                width: 95vw;
+                max-width: 320px;
+                height: auto;
+            }
+            .title-galery {
+                margin: 0 0 1rem 0;
+                font-size: 1.4rem;
+            }
+        }
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 90px;
+                left: 0;
+                width: 100%;
+                background: rgba(18, 18, 18, 0.95);
+                flex-direction: column;
+                align-items: center;
+                padding: 0;
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.5s ease, padding 0.5s ease;
+                z-index: 1000;
+                display: flex;
+            }
+            .nav-links.active {
+                max-height: 500px;
+                padding: 1rem 0;
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            }
+            .nav-links a {
+                display: block;
+                width: 100%;
+                text-align: center;
+                padding: 1rem 0;
+                font-size: 1.2rem;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            }
+            .nav-links a:last-child {
+                border-bottom: none;
+            }
+            .mobile-menu-btn {
+                display: block;
+                font-size: 1.8rem;
+                transition: all 0.3s ease;
+            }
+            .mobile-menu-btn.active {
+                transform: rotate(90deg);
+                color: var(--primary);
+            }
+        }
+
+        .mobile-menu-btn:hover {
+            color: var(--primary);
+        }
+        @media (max-width: 700px) { 
+            .history-image img, .gallery-row img { 
+                max-width: 190px; 
+                max-height: 140px; 
+            } 
+        }
+
+        /* Footer */
+        .footer {
+            padding: 3rem 0;
+            background-color: rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+        
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1.5rem;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .social-link  img{
+            width: 2.3em;
+            height: 2.3em;
+            vertical-align: middle;
+            transition: transform 0.3s, filter 0.3s;
+            filter: grayscale(0.2) brightness(0.95);
+        }
+        
+        .social-link:hover img {
+            transform: translateY(-5px) scale(1.1);
+            filter: grayscale(0) brightness(1.2);
+        }
+        
+        .copy {
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+            <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo-container">
+                <img src="logo.png" alt="The King Cheese Logo" class="logo-img">
+                <a href="#" class="logo-text"><span>👑🧀</span> Sumaj Queso</a>
+            </div>
+            <div class="nav-right">
+                <button class="mobile-menu-btn">☰</button>
+            </div>
+            <div class="nav-links">
+                <a href="index.html">Inicio</a>
+                <a href="historia.html">Historia</a>
+                <a href="elaboraciones.html">Elaboración</a>
+                <a href="colaboradores.html">Colaboradores</a>
+            </div>
+        </div>
+    </nav>
+    <!-- Fondo de partículas -->
+    <div class="particles"></div>
+
+    <!-- Título principal -->
+    <header>
+        <h1 class="header-title">Nuestra Historia</h1>
+    </header>
+
+    <!-- Historia -->
+    <section id="history" class="history">
+        <div class="container">
+            <h2 class="section-title"></h2>
+            <div class="history-content">
+                <div class="history-image">
+                    <div class="history-image">
+                        <video src="video_de_la_prensa.mp4" autoplay loop muted playsinline style="width:100%; border-radius:15px; box-shadow:0 20px 50px rgba(0,240,255,0.3);" alt="Historia de The King Cheese"></video>
+                    </div>
+                </div>
+                <div class="history-text">
+                    <p> 📖 Historia del Proyecto: Saber, Ciencia y Producción desde el Aula
+
+                        En la Unidad Educativa Carlos Peredo Sandoval, se identificó una valiosa potencialidad: la presencia del Bachillerato Técnico Humanístico (BTH), una modalidad educativa que permite a los estudiantes integrar conocimientos teóricos con experiencias prácticas significativas. Fue precisamente a partir de esta fortaleza institucional que nació la inquietud de aprovechar las capacidades de los estudiantes en las tres áreas técnicas del BTH: gastronomía, mecánica e informática.
+                        
+                        Conscientes de la importancia de conectar la formación técnica con los saberes científicos, surgió la propuesta de implementar un proyecto productivo interdisciplinario, que no solo desarrolle habilidades prácticas, sino que también vincule contenidos del área de física y química de forma concreta y contextualizada.
+                        
+                        Así nació la idea de elaborar queso prensado artesanal, utilizando recursos locales, aplicando conocimientos científicos y desarrollando herramientas tecnológicas propias. El proyecto se concibió como una respuesta educativa integradora, en la que:
+                        
+                        El área de gastronomía se encargó de la elaboración del queso, realizando ensayos con tiempos de prensado, calidad de la leche, temperatura y conservación.
+                        
+                        El área de mecánica diseñó y construyó prensas artesanales, aplicando principios de dinámica, fuerza, presión y resistencia de materiales.
+                        
+                        El área de informática trabajó en el diseño del sitio web, en la promoción digital del producto y en la elaboración de publicidad interactiva para ferias y redes sociales.
+                        
+                        
+                        El objetivo central de esta propuesta fue vincular los contenidos científicos de física y química con una actividad productiva concreta, permitiendo que los estudiantes comprendan mejor conceptos como enlaces químicos, composición de la leche, procesos de coagulación, fuerza aplicada y presión, entre otros.</p>
+                </div>
+            </div>
+            <br><h2 class="section-title">Contruccion de la prensa</h2>
+            <div class="history-content">
+                <div class="history-image">
+                    <img src="img1.jpg" alt="Historia 1">
+                </div>
+                <div class="history-separator"></div>
+                <div class="history-mini-box">
+                    <h3 class="mini-title">Tubos de acero</h3>
+                    <p>Tubo rectangular de acero para la estructura de la prensa</p>
+                    <p>y darle esa solides firma a la maquina</p>
+            </div>
+            </div>
+            <div class="history-content">
+                <div class="history-mini-box">
+                    <h3 class="mini-title">Tornillo sin fin</h3>
+                    <p>Tornillo sin fin para aplicar tencion a la prensa</p>
+                    <p>y tenga presion al momento de sellar</p>
+                </div>
+                <div class="history-separator"></div>
+                <div class="history-image">
+                    <img src="img2.jpg" alt="Historia 2">
+                </div>
+            </div>
+            <div class="history-content">
+                <div class="history-image">
+                    <img src="img3.jpg" alt="Historia 3">
+                </div>
+                <div class="history-separator"></div>
+                <div class="history-mini-box">
+                    <h3 class="mini-title">Tuercas</h3>
+                    <p>2 tuercas para el ajuste de la prensa</p>
+                    <p>y no tener posibles fallos </p>
+                </div>
+            </div>
+            <div class="history-content">
+                <div class="history-mini-box">
+                    <h3 class="mini-title">Madera</h3>
+                    <p>Usado para la perte superior</p>
+                    <p>y darle un toque de elegancia a la prensa</p>
+                </div>
+                <div class="history-separator"></div>
+                <div class="history-image">
+                    <img src="img4.jpg" alt="Historia 4">
+                </div>
+            </div>
+            <div class="history-content">
+                <div class="history-image">
+                    <img src="img5.jpg" alt="Historia 5">
+                </div>
+                <div class="history-separator"></div>
+                <div class="history-mini-box">
+                    <h3 class="mini-title">Soldadura y electrodos</h3>
+                    <p>Nesesario para el emsamblaje</p>
+                    <p>y darle una mayor resistencia a la prensa</p>
+                </div>
+            </div>
+            <div class="history-content">
+                <div class="history-mini-box">
+                    <h3 class="mini-title">Pintura anticorrosiva</h3>
+                    <p>Para darle esa proteccion a la prensa</p>
+                    <p>y que no se oxide con el tiempo</p>
+                </div>
+                <div class="history-separator"></div>
+                <div class="history-image">
+                    <img src="img6.jpg" alt="Historia 6">
+                </div>
+            </div>
+            <br>
+            <h2 class="section-title">Diseño y Construccion</h2>
+            <div class="history-content">
+                <div class="history-image">
+                    <img src="jpg1.jpg" alt="Historia 5">
+                </div>
+                <div class="history-separator"></div>
+                <div class="history-mini-box">
+                    <ul>
+                        <li>Corta cuatro tubos rectangualres 3 de 19cm t 5 de 25cm</li>
+                        <li>Une los tubos y las tuercas con soldadura como se observa en la imagen</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="history-content">
+                <div class="history-image">
+                    <img src="jpg2.jpg" alt="Historia 5">
+                </div>
+                <div class="history-separator"></div>
+                <div class="history-mini-box">
+                    <ul>
+                        <li>Asegura que la base sea estable y nivelada</li>
+                        <li>Coloca un malivela o volante en la parte superior del tornillo para facilitar su uso</li>
+                        <li>Agrega el tornillo sin fin al tubo rectangular superior de la estructura</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="history-content">
+                <div class="history-image">
+                    <img src="jpg3.jpg" alt="Historia 5">
+                </div>
+                <div class="history-separator"></div>
+                <div class="history-mini-box">
+                    <ul>
+                        <li>Asegurate de que el tornillo pueda girar sin friccion y aplicar presion uniforme</li>
+                    </ul>
+                </div>
+            </div>
+            <br>
+            <div>
+                <h2 class="section-title">Diseño 3D de la prensa</h2>
+                <div class="gallery-block">
+                    <div class="gallery-row" style="display:flex; flex-direction:column; align-items:center; gap:1.5rem;">
+                        <h4 class="title-galery">Frontal</h4>
+                        <div style="display:flex; justify-content:center; gap:3rem;">
+                            <img src="png1.jpg" alt="Frontal 1">
+                            <img src="png2.jpg" alt="Frontal 2">
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-block">
+                    <div class="gallery-row" style="display:flex; flex-direction:column; align-items:center; gap:1.5rem;">
+                        <h4 class="title-galery">Inferior</h4>
+                        <div style="display:flex; justify-content:center; gap:3rem;">
+                            <img src="png3.jpg" alt="Frontal 1">
+                            <img src="png4.jpg" alt="Frontal 2">
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-block">
+                    <div class="gallery-row" style="display:flex; flex-direction:column; align-items:center; gap:1.5rem;">
+                        <h4 class="title-galery">Acabado</h4>
+                        <div style="display:flex; justify-content:center; gap:3rem;">
+                            <img src="png5.jpg" alt="Frontal 2">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-logo">Nos encuentras en</div>
+            <div class="social-links">
+                <a href="#" class="social-link"><img src="wasap1.png" alt="WhatsApp"></a>
+                <a href="https://www.tiktok.com/@alisonbarrientos08? t=ZM-8wgTH0sz9JF& r=1" class="social-link"><img src="tistos1.png" alt="Tik Tok"></a>
+                <a href="https://www.facebook.com/share/163sC3P7qi/" class="social-link"><img src="face.png" alt="Facebook"></a>
+                <a href="https://www.instagram.com/sistema_de_queso_prensado?utm_source=qr&igsh=MXU3cGN6eHNldmRobA==" class="social-link"><img src="pensta.png" alt="Instagram"></a>
+            </div>
+            <p class="copy">🔗 Unimos gastronomía, mecánica e informática para transformar conocimientos en un producto real con identidad y sabor.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Generar partículas dinámicas
+        const particlesContainer = document.querySelector('.particles');
+        for (let i = 0; i < 50; i++) {
+            const particle = document.createElement('div');
+            particle.classList.add('particle');
+            particle.style.top = `${Math.random() * 100}%`;
+            particle.style.left = `${Math.random() * 100}%`;
+            particle.style.animationDelay = `${Math.random() * 5}s`;
+            particle.style.animationDuration = `${5 + Math.random() * 5}s`;
+            particlesContainer.appendChild(particle);
+        }
+
+        // Animación de entrada para la sección de historia
+        const historyContents = document.querySelectorAll('.history-content');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = 1;
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        historyContents.forEach(content => observer.observe(content));
+        
+        // Efecto de Navbar al hacer scroll
+        function handleScroll() {
+        const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+        } else {
+            navbar.classList.remove('scrolled');
+        }
+    }
+
+        // Menú móvil 
+        function setupMobileMenu() {
+            const menuBtn = document.querySelector('.mobile-menu-btn');
+            const navLinks = document.querySelector('.nav-links');
+            if (!menuBtn || !navLinks) return;
+
+            // Estado inicial
+            function initializeMobileMenuState() {
+                if (window.innerWidth <= 768) {
+                    navLinks.classList.remove('active');
+                    navLinks.style.maxHeight = '0';
+                    menuBtn.style.display = 'block';
+                } else {
+                    navLinks.style.maxHeight = '';
+                    navLinks.style.padding = '';
+                    menuBtn.style.display = 'none';
+                }
+            }
+            initializeMobileMenuState();
+            menuBtn.addEventListener('click', () => {
+                const isActive = navLinks.classList.toggle('active');
+                menuBtn.classList.toggle('active');
+                if (isActive) {
+                    navLinks.style.maxHeight = navLinks.scrollHeight + 'px';
+                    menuBtn.innerHTML = '✕';
+                } else {
+                    navLinks.style.maxHeight = '0';
+                    menuBtn.innerHTML = '☰';
+                }
+            });
+            navLinks.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    if (window.innerWidth <= 768) {
+                        navLinks.classList.remove('active');
+                        menuBtn.classList.remove('active');
+                        navLinks.style.maxHeight = '0';
+                        menuBtn.innerHTML = '☰';
+                    }
+                });
+            });
+            window.addEventListener('resize', initializeMobileMenuState);
+        }
+        document.addEventListener('DOMContentLoaded', setupMobileMenu);
+    </script>
+</body>
+</html>
